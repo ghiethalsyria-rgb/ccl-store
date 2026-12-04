@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17191d">
+<title>CCL | شركة الحواسيب المحمولة</title>
+<style>
+:root{--ink:#17191d;--ink2:#22252b;--orange:#f28b32;--cream:#f4efe6;--muted:#aeb3bb;--line:#343840}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#17191d;font-family:Tahoma,Arial,sans-serif}
+header{background:var(--ink);color:white;padding:18px max(5%,calc((100% - 1180px)/2));border-bottom:4px solid var(--orange)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border:2px solid var(--orange);border-radius:50%;display:grid;place-items:center;color:var(--orange);font-weight:900;font-size:19px;letter-spacing:1px}
+.brand h1{font-size:22px;margin:0}.brand small{display:block;color:#c5c7cb;margin-top:5px}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px}nav a{color:#f4f4f4;text-decoration:none;font-size:14px}
+.hero{max-width:1180px;margin:28px auto;padding:0 18px}.heroBox{background:linear-gradient(120deg,#17191d,#2a2d34);border-radius:26px;padding:38px;color:white;display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center;overflow:hidden}
+.eyebrow{color:var(--orange);font-weight:bold}.hero h2{font-size:clamp(28px,4vw,48px);margin:12px 0}.hero p{color:#d5d7db;line-height:1.9;font-size:17px}.heroArt{min-height:180px;border:1px solid #555;border-radius:20px;display:grid;place-items:center;background:radial-gradient(circle,#41454d,#202329 65%);font-size:76px}
+.btn{display:inline-block;background:var(--orange);color:#17191d;border:0;border-radius:12px;padding:13px 22px;font-weight:bold;text-decoration:none;cursor:pointer}
+.wrap{max-width:1180px;margin:34px auto;padding:0 18px}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.sectionHead h2{font-size:25px;margin:0 0 18px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cat{background:white;border:1px solid #e3dfd8;border-radius:18px;padding:20px;text-align:center;cursor:pointer;transition:.2s}.cat:hover{transform:translateY(-3px);border-color:var(--orange)}.cat b{display:block;margin-top:10px}.cat span{font-size:35px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.tools input,.tools select,.adminForm input,.adminForm textarea,.adminForm select{padding:13px;border:1px solid #d5d1ca;border-radius:10px;font:inherit;background:white}.tools input{flex:1;min-width:210px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{background:white;border:1px solid #e1ddd6;border-radius:18px;overflow:hidden}.product .photo{height:165px;background:linear-gradient(135deg,#252830,#414650);display:grid;place-items:center;color:#fff;font-size:58px}.product .info{padding:16px}.product h3{margin:0 0 9px;font-size:18px}.spec{color:#62666d;line-height:1.8;font-size:13px;min-height:48px}.status{display:inline-block;font-size:12px;padding:5px 9px;border-radius:30px;background:#e4f4e8;color:#20713a;margin:8px 0}.sold{background:#eee;color:#777}.price{font-weight:bold;color:#b85b12;margin:7px 0 13px}.product a{display:block;text-align:center}
+.empty{padding:30px;text-align:center;color:#777;background:#fff;border-radius:15px;grid-column:1/-1}
+footer{background:var(--ink);color:#d5d7db;padding:30px 18px;text-align:center;margin-top:55px;line-height:2}.wa{position:fixed;bottom:18px;left:18px;background:#138b55;color:white;border-radius:30px;padding:13px 19px;text-decoration:none;font-weight:bold;box-shadow:0 5px 18px #0003}
+.admin{background:#fff;border:1px solid #ddd;border-radius:16px;padding:18px;margin-top:22px}.admin summary{cursor:pointer;font-weight:bold}.adminForm{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.adminForm textarea{grid-column:1/-1;min-height:75px}.adminForm button{grid-column:1/-1}
+.note{font-size:12px;color:#777;line-height:1.8;margin-top:10px}
+@media(max-width:750px){.heroBox{grid-template-columns:1fr;padding:25px}.heroArt{min-height:120px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.product .photo{height:125px}}
+@media(max-width:430px){.products{grid-template-columns:1fr}.brand h1{font-size:18px}.hero p{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">CCL</div><div><h1>شركة الحواسيب المحمولة</h1><small>أكبر تشكيلة لابتوبات جديدة ومستعملة بالساحل السوري</small></div></div><a class="btn" href="https://wa.me/963936379614">تواصل معنا</a></div>
+<nav><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">اللابتوبات</a><a href="#about">معلومات الشركة</a></nav></header>
+<section class="hero" id="home"><div class="heroBox"><div><div class="eyebrow">CCL • طرطوس</div><h2>اللابتوب المناسب إلك… بتلاقيه عنا!</h2><p>تشكيلة مختارة من اللابتوبات الهندسية والمكتبية والـ Gaming ومحطات العمل، جديدة ومستعملة، مفحوصة وجاهزة ومع كفالة حسب الجهاز.</p><a class="btn" href="#products">تصفح الأجهزة</a></div><div class="heroArt">💻</div></div></section>
+<section class="wrap" id="categories"><div class="sectionHead"><h2>تسوّق حسب القسم</h2></div><div class="categories">
+<div class="cat" data-cat="هندسي"><span>🧑‍💻</span><b>لابتوبات هندسية</b></div><div class="cat" data-cat="مكتبي"><span>💼</span><b>لابتوبات مكتبية</b></div><div class="cat" data-cat="Gaming"><span>🎮</span><b>Gaming</b></div><div class="cat" data-cat="Workstation"><span>⚙️</span><b>Workstation</b></div>
+</div></section>
+<section class="wrap" id="products"><div class="sectionHead"><h2>الأجهزة المتوفرة</h2><span style="color:#777;font-size:13px">ابحث بالاسم أو المعالج أو كرت الشاشة</span></div>
+<div class="tools"><input id="search" placeholder="مثلاً: Dell Precision أو i7 أو RTX 4050"><select id="filter"><option value="">كل الأقسام</option><option>هندسي</option><option>مكتبي</option><option>Gaming</option><option>Workstation</option></select></div>
+<div class="products" id="productGrid"><div class="empty">قريباً… رح نضيف الأجهزة المتوفرة أول بأول.</div></div>
+<details class="admin"><summary>لوحة إدارة تجريبية – إضافة جهاز</summary><div class="adminForm">
+<input id="pname" placeholder="اسم الجهاز"><select id="pcat"><option>هندسي</option><option>مكتبي</option><option>Gaming</option><option>Workstation</option></select>
+<input id="pcpu" placeholder="المعالج"><input id="pgpu" placeholder="كرت الشاشة"><input id="pram" placeholder="الرام"><input id="pstorage" placeholder="التخزين"><input id="pprice" placeholder="السعر (اختياري)"><select id="pstatus"><option value="متوفر">متوفر</option><option value="مبيع">مبيع</option></select><textarea id="pdesc" placeholder="ملاحظات أو تفاصيل إضافية"></textarea><button class="btn" onclick="addProduct()">إضافة الجهاز للمعاينة</button></div><div class="note">تنبيه: هذه لوحة تجريبية تحفظ الأجهزة على نفس المتصفح فقط. قبل نشر الموقع سنربطها بتسجيل دخول خاص وقاعدة بيانات حتى تظهر التعديلات لكل الزوار، ولن نضع بيانات دخولك داخل الصفحة.</div></details>
+</section>
+<section class="wrap" id="about"><h2>ليش CCL؟</h2><p style="line-height:2;color:#555">فحص وتجهيز قبل التسليم • كفالة حسب الجهاز • توصيل وشحن لجميع المحافظات السورية • تواصل مباشر عبر واتساب.</p><p><b>العنوان:</b> طرطوس – اللّحودية – خلف الصيدلية العمالية</p></section>
+<footer>شركة الحواسيب المحمولة CCL<br>طرطوس – اللّحودية – خلف الصيدلية العمالية<br>الشحن لجميع المحافظات السورية</footer>
+<a class="wa" href="https://wa.me/963936379614">واتساب CCL</a>
+<script>
+let products=JSON.parse(localStorage.getItem('ccl_demo_products')||'[]');
+function render(){const q=document.getElementById('search').value.toLowerCase(),cat=document.getElementById('filter').value;const list=products.filter(p=>(!cat||p.cat===cat)&&[p.name,p.cpu,p.gpu,p.ram,p.storage,p.desc].join(' ').toLowerCase().includes(q));const grid=document.getElementById('productGrid');grid.innerHTML=list.length?'':'<div class="empty">ما لقينا أجهزة مطابقة. جرّب كلمة بحث تانية.</div>';list.forEach((p,i)=>{const d=document.createElement('article');d.className='product';d.innerHTML=`<div class="photo">💻</div><div class="info"><h3>${safe(p.name)}</h3><div class="spec">${safe(p.cpu)} • ${safe(p.ram)} RAM<br>${safe(p.storage)} • ${safe(p.gpu)}<br>${safe(p.desc)}</div><span class="status ${p.status==='مبيع'?'sold':''}">${safe(p.status)}</span>${p.price?`<div class="price">${safe(p.price)}</div>`:''}<a class="btn" href="https://wa.me/963936379614?text=${encodeURIComponent('مرحبا CCL، مهتم بالجهاز: '+p.name)}">استفسر عبر واتساب</a></div>`;grid.appendChild(d)})}
+function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addProduct(){const val=id=>document.getElementById(id).value.trim();if(!val('pname')){alert('اكتب اسم الجهاز أولاً');return}products.unshift({name:val('pname'),cat:val('pcat'),cpu:val('pcpu'),gpu:val('pgpu'),ram:val('pram'),storage:val('pstorage'),price:val('pprice'),status:val('pstatus'),desc:val('pdesc')});localStorage.setItem('ccl_demo_products',JSON.stringify(products));['pname','pcpu','pgpu','pram','pstorage','pprice','pdesc'].forEach(id=>document.getElementById(id).value='');render()}
+document.getElementById('search').addEventListener('input',render);document.getElementById('filter').addEventListener('change',render);document.querySelectorAll('.cat').forEach(el=>el.addEventListener('click',()=>{document.getElementById('filter').value=el.dataset.cat;render();location.hash='products'}));render();
+</script></body></html>
