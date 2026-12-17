@@ -1,53 +1,909 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17191d">
-<title>CCL | شركة الحواسيب المحمولة</title>
-<style>
-:root{--ink:#17191d;--ink2:#22252b;--orange:#f28b32;--cream:#f4efe6;--muted:#aeb3bb;--line:#343840}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#17191d;font-family:Tahoma,Arial,sans-serif}
-header{background:var(--ink);color:white;padding:18px max(5%,calc((100% - 1180px)/2));border-bottom:4px solid var(--orange)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border:2px solid var(--orange);border-radius:50%;display:grid;place-items:center;color:var(--orange);font-weight:900;font-size:19px;letter-spacing:1px}
-.brand h1{font-size:22px;margin:0}.brand small{display:block;color:#c5c7cb;margin-top:5px}
-nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px}nav a{color:#f4f4f4;text-decoration:none;font-size:14px}
-.hero{max-width:1180px;margin:28px auto;padding:0 18px}.heroBox{background:linear-gradient(120deg,#17191d,#2a2d34);border-radius:26px;padding:38px;color:white;display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center;overflow:hidden}
-.eyebrow{color:var(--orange);font-weight:bold}.hero h2{font-size:clamp(28px,4vw,48px);margin:12px 0}.hero p{color:#d5d7db;line-height:1.9;font-size:17px}.heroArt{min-height:180px;border:1px solid #555;border-radius:20px;display:grid;place-items:center;background:radial-gradient(circle,#41454d,#202329 65%);font-size:76px}
-.btn{display:inline-block;background:var(--orange);color:#17191d;border:0;border-radius:12px;padding:13px 22px;font-weight:bold;text-decoration:none;cursor:pointer}
-.wrap{max-width:1180px;margin:34px auto;padding:0 18px}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.sectionHead h2{font-size:25px;margin:0 0 18px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cat{background:white;border:1px solid #e3dfd8;border-radius:18px;padding:20px;text-align:center;cursor:pointer;transition:.2s}.cat:hover{transform:translateY(-3px);border-color:var(--orange)}.cat b{display:block;margin-top:10px}.cat span{font-size:35px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.tools input,.tools select,.adminForm input,.adminForm textarea,.adminForm select{padding:13px;border:1px solid #d5d1ca;border-radius:10px;font:inherit;background:white}.tools input{flex:1;min-width:210px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{background:white;border:1px solid #e1ddd6;border-radius:18px;overflow:hidden}.product .photo{height:165px;background:linear-gradient(135deg,#252830,#414650);display:grid;place-items:center;color:#fff;font-size:58px}.product .info{padding:16px}.product h3{margin:0 0 9px;font-size:18px}.spec{color:#62666d;line-height:1.8;font-size:13px;min-height:48px}.status{display:inline-block;font-size:12px;padding:5px 9px;border-radius:30px;background:#e4f4e8;color:#20713a;margin:8px 0}.sold{background:#eee;color:#777}.price{font-weight:bold;color:#b85b12;margin:7px 0 13px}.product a{display:block;text-align:center}
-.empty{padding:30px;text-align:center;color:#777;background:#fff;border-radius:15px;grid-column:1/-1}
-footer{background:var(--ink);color:#d5d7db;padding:30px 18px;text-align:center;margin-top:55px;line-height:2}.wa{position:fixed;bottom:18px;left:18px;background:#138b55;color:white;border-radius:30px;padding:13px 19px;text-decoration:none;font-weight:bold;box-shadow:0 5px 18px #0003}
-.admin{background:#fff;border:1px solid #ddd;border-radius:16px;padding:18px;margin-top:22px}.admin summary{cursor:pointer;font-weight:bold}.adminForm{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.adminForm textarea{grid-column:1/-1;min-height:75px}.adminForm button{grid-column:1/-1}
-.note{font-size:12px;color:#777;line-height:1.8;margin-top:10px}
-@media(max-width:750px){.heroBox{grid-template-columns:1fr;padding:25px}.heroArt{min-height:120px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.product .photo{height:125px}}
-@media(max-width:430px){.products{grid-template-columns:1fr}.brand h1{font-size:18px}.hero p{font-size:15px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191d">
+  <title>CCL | شركة الحواسيب المحمولة</title>
+  <style>
+    :root {
+      --ink: #17191d;
+      --ink2: #22252b;
+      --ink3: #2c3038;
+      --orange: #f97316;
+      --orange-hover: #ea580c;
+      --cream: #f5efe6;
+      --muted: #a1a1aa;
+      --border: #333741;
+      --green: #22c55e;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    /* Header */
+    header {
+      background: var(--ink);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--orange);
+    }
+    .top {
+      max-width: 1180px;
+      margin: auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--orange);
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 18px; margin: 0; line-height: 1.2; }
+    .brand small { color: var(--muted); font-size: 12px; display: block; }
+    nav {
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 16px 10px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #e4e4e7;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--orange); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--orange);
+      color: #111;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:hover { background: var(--orange-hover); color: #fff; }
+    .btn:active { transform: scale(0.98); }
+    .btn-dark {
+      background: var(--ink2);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+    .btn-dark:hover { background: var(--ink3); border-color: var(--orange); }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-wa:hover { background: #15803d; }
+
+    /* Hero */
+    .hero-wrap {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+    .hero {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 20px;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding: 24px 18px; }
+    }
+    .eyebrow {
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .hero h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 12px; line-height: 1.25; }
+    .hero p { color: #d4d4d8; margin: 0 0 20px; font-size: 15px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-box {
+      background: var(--ink2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .hero-box .big { font-size: 56px; margin-bottom: 6px; }
+    .hero-box .rate-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: #00000044;
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 13px;
+    }
+
+    /* Sections */
+    .wrap {
+      max-width: 1180px;
+      margin: 34px auto;
+      padding: 0 16px;
+    }
+    .sec-title {
+      font-size: 24px;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-sub { color: #52525b; margin: 0 0 18px; font-size: 14px; }
+
+    /* Categories Grid */
+    .cats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .cat-card {
+      background: #fff;
+      border: 1px solid #e5e0d6;
+      border-radius: var(--radius);
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .cat-card:hover { border-color: var(--orange); transform: translateY(-2px); }
+    .cat-card .ic { font-size: 28px; display: block; margin-bottom: 6px; }
+    .cat-card strong { font-size: 15px; }
+
+    /* Filter Bar */
+    .toolbar {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+    .toolbar input, .toolbar select {
+      background: var(--ink2);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .toolbar input { flex: 1; min-width: 200px; }
+    .toolbar input:focus, .toolbar select:focus { border-color: var(--orange); }
+
+    /* Compare Banner */
+    .compare-bar {
+      position: fixed;
+      bottom: 72px;
+      right: 16px;
+      left: 16px;
+      max-width: 520px;
+      margin: auto;
+      background: var(--ink);
+      color: #fff;
+      border: 2px solid var(--orange);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 95;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    .compare-bar.show { display: flex; }
+
+    /* Products Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: var(--orange);
+      color: #111;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge-cond {
+      background: var(--ink2);
+      color: #e4e4e7;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .card h3 { margin: 0; font-size: 17px; color: #fff; }
+    .specs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 13px;
+      color: #d4d4d8;
+      display: grid;
+      gap: 4px;
+    }
+    .price-row {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price { font-size: 20px; font-weight: 800; color: var(--orange); }
+    .id-tag { font-size: 12px; color: var(--muted); }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .card-actions .full { grid-column: 1 / -1; }
+    .icon-btn {
+      background: var(--ink2);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--orange); }
+    .icon-btn.active { border-color: var(--orange); color: var(--orange); }
+
+    /* Info Panels (Advisor, Offers, Maint, Warranty, Contest) */
+    .dark-panel {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--ink2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      color: #fff;
+    }
+    .info-card h3 { margin: 0 0 10px; color: var(--orange); font-size: 18px; }
+    .info-card ul { padding-right: 18px; margin: 0 0 14px; font-size: 14px; color: #e4e4e7; }
+    .info-card li { margin-bottom: 6px; }
+
+    /* Advisor */
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .advisor-grid select {
+      width: 100%;
+      background: var(--ink2);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--orange);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: var(--ink2);
+      color: #fff;
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 99px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #d4d4d8;
+      padding: 28px 16px;
+      margin-top: 40px;
+      border-top: 3px solid var(--orange);
+      text-align: center;
+      font-size: 14px;
+    }
+    footer strong { color: #fff; }
+  </style>
 </head>
 <body>
-<header><div class="top"><div class="brand"><div class="logo">CCL</div><div><h1>شركة الحواسيب المحمولة</h1><small>أكبر تشكيلة لابتوبات جديدة ومستعملة بالساحل السوري</small></div></div><a class="btn" href="https://wa.me/963936379614">تواصل معنا</a></div>
-<nav><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">اللابتوبات</a><a href="#about">معلومات الشركة</a></nav></header>
-<section class="hero" id="home"><div class="heroBox"><div><div class="eyebrow">CCL • طرطوس</div><h2>اللابتوب المناسب إلك… بتلاقيه عنا!</h2><p>تشكيلة مختارة من اللابتوبات الهندسية والمكتبية والـ Gaming ومحطات العمل، جديدة ومستعملة، مفحوصة وجاهزة ومع كفالة حسب الجهاز.</p><a class="btn" href="#products">تصفح الأجهزة</a></div><div class="heroArt">💻</div></div></section>
-<section class="wrap" id="categories"><div class="sectionHead"><h2>تسوّق حسب القسم</h2></div><div class="categories">
-<div class="cat" data-cat="هندسي"><span>🧑‍💻</span><b>لابتوبات هندسية</b></div><div class="cat" data-cat="مكتبي"><span>💼</span><b>لابتوبات مكتبية</b></div><div class="cat" data-cat="Gaming"><span>🎮</span><b>Gaming</b></div><div class="cat" data-cat="Workstation"><span>⚙️</span><b>Workstation</b></div>
-</div></section>
-<section class="wrap" id="products"><div class="sectionHead"><h2>الأجهزة المتوفرة</h2><span style="color:#777;font-size:13px">ابحث بالاسم أو المعالج أو كرت الشاشة</span></div>
-<div class="tools"><input id="search" placeholder="مثلاً: Dell Precision أو i7 أو RTX 4050"><select id="filter"><option value="">كل الأقسام</option><option>هندسي</option><option>مكتبي</option><option>Gaming</option><option>Workstation</option></select></div>
-<div class="products" id="productGrid"><div class="empty">قريباً… رح نضيف الأجهزة المتوفرة أول بأول.</div></div>
-<details class="admin"><summary>لوحة إدارة تجريبية – إضافة جهاز</summary><div class="adminForm">
-<input id="pname" placeholder="اسم الجهاز"><select id="pcat"><option>هندسي</option><option>مكتبي</option><option>Gaming</option><option>Workstation</option></select>
-<input id="pcpu" placeholder="المعالج"><input id="pgpu" placeholder="كرت الشاشة"><input id="pram" placeholder="الرام"><input id="pstorage" placeholder="التخزين"><input id="pprice" placeholder="السعر (اختياري)"><select id="pstatus"><option value="متوفر">متوفر</option><option value="مبيع">مبيع</option></select><textarea id="pdesc" placeholder="ملاحظات أو تفاصيل إضافية"></textarea><button class="btn" onclick="addProduct()">إضافة الجهاز للمعاينة</button></div><div class="note">تنبيه: هذه لوحة تجريبية تحفظ الأجهزة على نفس المتصفح فقط. قبل نشر الموقع سنربطها بتسجيل دخول خاص وقاعدة بيانات حتى تظهر التعديلات لكل الزوار، ولن نضع بيانات دخولك داخل الصفحة.</div></details>
+
+<header>
+  <div class="top">
+    <a href="#home" class="brand">
+      <div class="logo-circle">CCL</div>
+      <div>
+        <h1>شركة الحواسيب المحمولة</h1>
+        <small>أكبر تشكيلة لابتوبات جديدة ومستعملة بالساحل السوري</small>
+      </div>
+    </a>
+    <a class="btn btn-wa" href="https://wa.me/963936379614" target="_blank">💬 واتساب CCL</a>
+  </div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#products">💻 الأجهزة المتوفرة</a>
+    <a href="#advisor">🎯 ساعدني أختار</a>
+    <a href="#offers">🔥 العروض</a>
+    <a href="#services">🛠️ الصيانة والكفالة</a>
+    <a href="#contest">🏆 المسابقة الأسبوعية</a>
+    <a href="#contact">📍 موقع الشركة</a>
+  </nav>
+</header>
+
+<section id="home" class="hero-wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">CCL • طرطوس – المشبكة – اللحودية</div>
+      <h2>اللابتوب المناسب إلك… بتلاقيه عنا!</h2>
+      <p>تشكيلة مختارة من اللابتوبات الهندسية والمكتبية والـ Gaming، جديدة مختومة ومستعملة أوروبية نظيفة، مفحوصة وجاهزة مع كفالة حقيقية وشحن لجميع المحافظات السورية.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn">💻 تصفح الأجهزة</a>
+        <a href="#advisor" class="btn btn-dark">🎯 ساعدني أختار لابتوبي</a>
+        <a href="https://t.me/CCL_Tartous_bot" target="_blank" class="btn btn-dark">✈️ بوت التلغرام</a>
+      </div>
+    </div>
+    <div class="hero-box">
+      <div class="big">💻</div>
+      <div style="font-weight:700; font-size:17px;">فحص وتجهيز قبل التسليم</div>
+      <div style="color:#a1a1aa; font-size:13px; margin-top:4px;">الأسعار محسوبة تلقائياً بالليرة السورية الجديدة</div>
+      <div class="rate-badge" id="rateBadge">سعر الصرف المعتمد: 150 ل.س / $</div>
+    </div>
+  </div>
 </section>
-<section class="wrap" id="about"><h2>ليش CCL؟</h2><p style="line-height:2;color:#555">فحص وتجهيز قبل التسليم • كفالة حسب الجهاز • توصيل وشحن لجميع المحافظات السورية • تواصل مباشر عبر واتساب.</p><p><b>العنوان:</b> طرطوس – اللّحودية – خلف الصيدلية العمالية</p></section>
-<footer>شركة الحواسيب المحمولة CCL<br>طرطوس – اللّحودية – خلف الصيدلية العمالية<br>الشحن لجميع المحافظات السورية</footer>
-<a class="wa" href="https://wa.me/963936379614">واتساب CCL</a>
+
+<!-- تسوق حسب القسم -->
+<section class="wrap">
+  <h2 class="sec-title">🗂️ تسوّق حسب القسم</h2>
+  <p class="sec-sub">اضغط على أي قسم لعرض الأجهزة المتوفرة ضمنه فوراً</p>
+  <div class="cats">
+    <div class="cat-card" onclick="quickCategory('الكل')"><span class="ic">📋</span><strong>جميع الأجهزة</strong></div>
+    <div class="cat-card" onclick="quickCategory('مكتبي')"><span class="ic">💼</span><strong>مكتبي ودراسة</strong></div>
+    <div class="cat-card" onclick="quickCategory('هندسي')"><span class="ic">📐</span><strong>هندسي ومونتاج</strong></div>
+    <div class="cat-card" onclick="quickCategory('غيمنغ')"><span class="ic">🎮</span><strong>غيمنغ وألعاب</strong></div>
+  </div>
+</section>
+
+<!-- الأجهزة المتوفرة + البحث والفلترة -->
+<section id="products" class="wrap">
+  <h2 class="sec-title">💻 الأجهزة المتوفرة</h2>
+  <p class="sec-sub">ابحث بالاسم، المعالج، كرت الشاشة، أو حجم الرام — واحفظ مفضلتك أو قارن بين جهازين</p>
+
+  <div class="toolbar">
+    <input type="text" id="searchInput" placeholder="🔍 ابحث مثلاً: RTX, i7, ThinkPad, 16GB..." oninput="renderProducts()">
+    <select id="catFilter" onchange="renderProducts()">
+      <option value="الكل">كل الفئات</option>
+      <option value="مكتبي">مكتبي</option>
+      <option value="هندسي">هندسي</option>
+      <option value="غيمنغ">غيمنغ</option>
+    </select>
+    <select id="condFilter" onchange="renderProducts()">
+      <option value="الكل">كل الحالات</option>
+      <option value="جديد">جديد مختوم</option>
+      <option value="مستعمل">مستعمل كفالة</option>
+    </select>
+    <select id="sortFilter" onchange="renderProducts()">
+      <option value="new">🆕 الأحدث أولاً</option>
+      <option value="priceAsc">💰 الأرخص أولاً</option>
+      <option value="priceDesc">💎 الأغلى أولاً</option>
+    </select>
+    <button class="btn btn-dark" id="favOnlyBtn" onclick="toggleFavOnly()">❤️ المفضلة (<span id="favCount">0</span>)</button>
+  </div>
+
+  <div id="productsGrid" class="grid"></div>
+</section>
+
+<!-- مستشار اختيار اللابتوب -->
+<section id="advisor" class="wrap">
+  <div class="dark-panel">
+    <h2 class="sec-title" style="color:#fff;">🎯 ساعدني أختار لابتوبي</h2>
+    <p class="sec-sub" style="color:#a1a1aa;">اختر استخدامك وميزانيتك وحالة الجهاز، ونرشح لك أفضل الخيارات المتوفرة حالياً</p>
+    <div class="advisor-grid">
+      <div>
+        <label style="font-size:13px; color:#d4d4d8;">1. الاستخدام الأساسي</label>
+        <select id="advCat">
+          <option value="مكتبي">📚 دراسة وأعمال مكتبية</option>
+          <option value="هندسي">📐 هندسة وتصميم ومونتاج</option>
+          <option value="غيمنغ">🎮 ألعاب ثقيلة وغيمنغ</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:13px; color:#d4d4d8;">2. الميزانية التقريبية (بالدولار)</label>
+        <select id="advBud">
+          <option value="0-299">أقل من 300$</option>
+          <option value="300-600">من 300$ إلى 600$</option>
+          <option value="601-99999">فوق 600$</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:13px; color:#d4d4d8;">3. حالة الجهاز</label>
+        <select id="advCond">
+          <option value="الكل">✨ لا يهم (الكل)</option>
+          <option value="جديد">🆕 جديد مختوم</option>
+          <option value="مستعمل">♻️ مستعمل أوروبي</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="runAdvisor()">اعرض الترشيحات المناسبة</button>
+    <div id="advisorResults" style="margin-top:16px;"></div>
+  </div>
+</section>
+
+<!-- العروض والحسومات -->
+<section id="offers" class="wrap">
+  <div class="dark-panel" style="border-color: var(--orange);">
+    <h2 class="sec-title" style="color:var(--orange);">🔥 العروض والحسومات</h2>
+    <p id="offersText" style="margin:8px 0 14px; color:#e4e4e7; font-size:15px;"></p>
+    <a class="btn btn-wa" href="https://wa.me/963936379614?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20CCL%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D9%88%D8%AD%D8%B3%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A8." target="_blank">💬 اسأل عن العروض وحسم الطلاب</a>
+  </div>
+</section>
+
+<!-- الصيانة والترقية + الكفالة والشحن -->
+<section id="services" class="wrap">
+  <h2 class="sec-title">🛠️ الصيانة والكفالة والشحن</h2>
+  <p class="sec-sub">كل خدمات الصيانة الاحترافية وضمانات الشراء في شركة الحواسيب المحمولة</p>
+  <div class="two-col">
+    <div class="info-card">
+      <h3>🛠️ خدمات الصيانة والترقية الاحترافية</h3>
+      <ul>
+        <li>❄️ تنظيف داخلي شامل + تغيير معجون حراري احترافي (MX-4 / Kryonaut)</li>
+        <li>⚡ تركيب وتحديث هاردات SSD NVMe ورامات DDR4 / DDR5</li>
+        <li>🖥️ تبديل شاشات، بطاريات، كيبوردات، ومفصلات (Hinges) أصلية</li>
+        <li>💿 تنصيب ويندوز 10/11 أصلي + حزمة البرامج الهندسية (AutoCAD, Revit, 3ds Max)</li>
+        <li>🔍 فحص شامل مجاني وتحديد الأعطال بدقة قبل البدء بالعمل</li>
+      </ul>
+      <a class="btn btn-wa" href="https://wa.me/963936379614?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%B3%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D9%84%D8%A9%20(CCL)%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%2F%20%D8%AA%D8%B1%D9%82%D9%8A%D8%A9%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8." target="_blank">💬 تواصل معنا للصيانة والترقية</a>
+    </div>
+
+    <div class="info-card">
+      <h3>🛡️ نظام الكفالة والشحن للمحافظات</h3>
+      <ul>
+        <li>✅ <strong>الأجهزة المستعملة الأوروبية:</strong> مفحوصة بدقة ومكفولة كفالة حقيقية ضد الأعطال الفنية مع إمكانية التبديل.</li>
+        <li>🆕 <strong>الأجهزة الجديدة:</strong> مختومة بالكرتونة مع كفالة رسمية.</li>
+        <li>🚚 <strong>الشحن للمحافظات:</strong> نشحن لجميع المحافظات السورية عبر شركات الشحن المعتمدة (القدموس / الفؤاد / الهرم) بتغليف محكم ومقاوم للصدمات.</li>
+        <li>🎥 <strong>تأكيد قبل الشحن:</strong> نصوّر لك فيديو مباشر للجهاز وفحصه قبل إرساله.</li>
+      </ul>
+      <a class="btn btn-dark" href="#contact">📍 تفاصيل العنوان والتواصل</a>
+    </div>
+  </div>
+</section>
+
+<!-- المسابقة الأسبوعية -->
+<section id="contest" class="wrap">
+  <div class="dark-panel">
+    <h2 class="sec-title" style="color:var(--orange);">🏆 مسابقة الـ 100 ألف الأسبوعية</h2>
+    <p style="color:#e4e4e7; font-size:15px; margin:8px 0 14px;">
+      🎁 <strong>الجائزة الحالية:</strong> 100,000 ليرة سورية كاش<br>
+      ⏰ <strong>موعد إعلان الفائز:</strong> كل يوم جمعة الساعة 9:00 مساءً<br>
+      شارك رابط الدعوة الخاص بك عبر بوت التلغرام واجمع أكبر عدد إحالات حقيقية لتربح!
+    </p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a class="btn" href="https://t.me/CCL_Tartous_bot" target="_blank">✈️ شارك الآن عبر بوت التلغرام</a>
+      <a class="btn btn-dark" href="https://t.me/+bo9EDTmS4145ZTg0" target="_blank">📢 انضم لمجموعة الشركة</a>
+    </div>
+  </div>
+</section>
+
+<!-- الموقع والتواصل -->
+<footer id="contact">
+  <strong>شركة الحواسيب المحمولة (CCL)</strong>
+  <p style="margin:6px 0;">📍 طرطوس – المشبكة – اللحودية – خلف الصيدلية العمالية</p>
+  <p style="margin:6px 0;">📞 للتواصل وواتساب: <strong dir="ltr">0936379614</strong> • الشحن متوفر لجميع المحافظات السورية</p>
+  <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+    <a class="btn btn-wa" href="https://wa.me/963936379614" target="_blank">💬 واتساب مباشر</a>
+    <a class="btn btn-dark" href="https://t.me/CCL_Tartous_bot" target="_blank">✈️ بوت CCL على تلغرام</a>
+    <a class="btn btn-dark" href="https://t.me/+bo9EDTmS4145ZTg0" target="_blank">📢 مجموعة تلغرام</a>
+  </div>
+</footer>
+
+<!-- شريط المقارنة -->
+<div id="compareBar" class="compare-bar">
+  <span id="compareText" style="font-size:13px;"></span>
+  <div style="display:flex; gap:6px;">
+    <button class="btn" style="padding:6px 12px; font-size:12px;" onclick="openCompareModal()">⚖️ اعرض المقارنة</button>
+    <button class="close-btn" style="width:28px; height:28px; font-size:14px;" onclick="clearCompare()">×</button>
+  </div>
+</div>
+
+<!-- نافذة المقارنة -->
+<div id="compareModal" class="modal-bg" onclick="if(event.target===this) closeCompareModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0; color:var(--orange);">⚖️ مقارنة مواصفات الجهازين</h3>
+      <button class="close-btn" onclick="closeCompareModal()">×</button>
+    </div>
+    <div id="compareContent"></div>
+  </div>
+</div>
+
+<a class="float-wa" href="https://wa.me/963936379614" target="_blank">💬 واتساب CCL</a>
+
 <script>
-let products=JSON.parse(localStorage.getItem('ccl_demo_products')||'[]');
-function render(){const q=document.getElementById('search').value.toLowerCase(),cat=document.getElementById('filter').value;const list=products.filter(p=>(!cat||p.cat===cat)&&[p.name,p.cpu,p.gpu,p.ram,p.storage,p.desc].join(' ').toLowerCase().includes(q));const grid=document.getElementById('productGrid');grid.innerHTML=list.length?'':'<div class="empty">ما لقينا أجهزة مطابقة. جرّب كلمة بحث تانية.</div>';list.forEach((p,i)=>{const d=document.createElement('article');d.className='product';d.innerHTML=`<div class="photo">💻</div><div class="info"><h3>${safe(p.name)}</h3><div class="spec">${safe(p.cpu)} • ${safe(p.ram)} RAM<br>${safe(p.storage)} • ${safe(p.gpu)}<br>${safe(p.desc)}</div><span class="status ${p.status==='مبيع'?'sold':''}">${safe(p.status)}</span>${p.price?`<div class="price">${safe(p.price)}</div>`:''}<a class="btn" href="https://wa.me/963936379614?text=${encodeURIComponent('مرحبا CCL، مهتم بالجهاز: '+p.name)}">استفسر عبر واتساب</a></div>`;grid.appendChild(d)})}
-function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addProduct(){const val=id=>document.getElementById(id).value.trim();if(!val('pname')){alert('اكتب اسم الجهاز أولاً');return}products.unshift({name:val('pname'),cat:val('pcat'),cpu:val('pcpu'),gpu:val('pgpu'),ram:val('pram'),storage:val('pstorage'),price:val('pprice'),status:val('pstatus'),desc:val('pdesc')});localStorage.setItem('ccl_demo_products',JSON.stringify(products));['pname','pcpu','pgpu','pram','pstorage','pprice','pdesc'].forEach(id=>document.getElementById(id).value='');render()}
-document.getElementById('search').addEventListener('input',render);document.getElementById('filter').addEventListener('change',render);document.querySelectorAll('.cat').forEach(el=>el.addEventListener('click',()=>{document.getElementById('filter').value=el.dataset.cat;render();location.hash='products'}));render();
-</script></body></html>
+  // ================= إعدادات المتجر (عدّلها بسهولة من هون) =================
+  const STORE_CONFIG = {
+    whatsapp: "963936379614",
+    usdRate: 150, // سعر صرف الدولار بالليرة السورية الجديدة
+    offersText: "🔥 لا توجد عروض مضافة حالياً. ترقبوا أقوى الحسومات قريباً! (متوفر حسم خاص لطلاب الجامعات عند التواصل عبر واتساب)."
+  };
+
+  // ================= قائمة الأجهزة (أضف أو عدّل الأجهزة هون) =================
+  const LAPTOPS = [
+    {
+      id: 1,
+      name: "ASUS TUF Gaming A15",
+      cpu: "Ryzen 7",
+      gpu: "RTX 3050 / 4050",
+      ram: "16GB DDR5",
+      storage: "512GB SSD NVMe",
+      priceUsd: 780,
+      condition: "جديد مختوم",
+      category: "غيمنغ",
+      status: "متوفر",
+      notes: "مناسب للألعاب الثقيلة والمونتاج"
+    },
+    {
+      id: 2,
+      name: "Dell Precision 7530",
+      cpu: "Core i7-8850H",
+      gpu: "Quadro P2000 4GB",
+      ram: "16GB DDR4",
+      storage: "512GB SSD NVMe",
+      priceUsd: 480,
+      condition: "مستعمل كفالة",
+      category: "هندسي",
+      status: "متوفر",
+      notes: "محطة عمل هندسية ممتازة للأوتوكاد والريفيت"
+    },
+    {
+      id: 3,
+      name: "Dell Latitude 5520",
+      cpu: "Core i5-1145G7",
+      gpu: "Intel Iris Xe",
+      ram: "16GB DDR4",
+      storage: "256GB SSD NVMe",
+      priceUsd: 320,
+      condition: "مستعمل كفالة",
+      category: "مكتبي",
+      status: "متوفر",
+      notes: "بطارية ممتازة وشاشة 15.6 بوصة مناسبة للدراسة والعمل"
+    }
+  ];
+
+  // ================= وظائف المتجر التفاعلية =================
+  let favorites = JSON.parse(localStorage.getItem("ccl_favs") || "[]");
+  let showFavOnly = false;
+  let compareIds = [];
+
+  function formatSyp(usd) {
+    const syp = Math.round(Number(usd) * STORE_CONFIG.usdRate);
+    return syp.toLocaleString("en-US") + " ل.س";
+  }
+
+  function waLink(text) {
+    return `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+  }
+
+  function quickCategory(cat) {
+    showFavOnly = false;
+    document.getElementById("favOnlyBtn").classList.remove("active");
+    document.getElementById("catFilter").value = cat;
+    renderProducts();
+    document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function toggleFav(id) {
+    if (favorites.includes(id)) {
+      favorites = favorites.filter(x => x !== id);
+    } else {
+      favorites.push(id);
+    }
+    localStorage.setItem("ccl_favs", JSON.stringify(favorites));
+    updateFavCount();
+    renderProducts();
+  }
+
+  function updateFavCount() {
+    document.getElementById("favCount").textContent = favorites.length;
+  }
+
+  function toggleFavOnly() {
+    showFavOnly = !showFavOnly;
+    document.getElementById("favOnlyBtn").classList.toggle("active", showFavOnly);
+    renderProducts();
+  }
+
+  function toggleCompare(id) {
+    if (compareIds.includes(id)) {
+      compareIds = compareIds.filter(x => x !== id);
+    } else {
+      if (compareIds.length >= 2) compareIds.shift();
+      compareIds.push(id);
+    }
+    updateCompareBar();
+    renderProducts();
+  }
+
+  function clearCompare() {
+    compareIds = [];
+    updateCompareBar();
+    renderProducts();
+  }
+
+  function updateCompareBar() {
+    const bar = document.getElementById("compareBar");
+    const txt = document.getElementById("compareText");
+    if (compareIds.length === 0) {
+      bar.classList.remove("show");
+      return;
+    }
+    bar.classList.add("show");
+    txt.textContent = compareIds.length === 1
+      ? "تم اختيار جهاز 1 — اختر جهازاً ثانياً للمقارنة"
+      : "تم اختيار جهازين جاهزين للمقارنة!";
+  }
+
+  function openCompareModal() {
+    if (compareIds.length < 2) {
+      alert("اختر جهازين أولاً للمقارنة بينهما.");
+      return;
+    }
+    const r1 = LAPTOPS.find(l => l.id === compareIds[0]);
+    const r2 = LAPTOPS.find(l => l.id === compareIds[1]);
+    if (!r1 || !r2) return;
+
+    const p1 = formatSyp(r1.priceUsd);
+    const p2 = formatSyp(r2.priceUsd);
+
+    document.getElementById("compareContent").innerHTML = `
+      <div class="two-col">
+        <div class="info-card">
+          <h3>1️⃣ ${r1.name}</h3>
+          <p style="margin:4px 0; font-size:13px;">📦 ${r1.condition} | 🏷 ${r1.category}</p>
+          <p style="margin:4px 0; font-size:13px;">🧠 ${r1.cpu}</p>
+          <p style="margin:4px 0; font-size:13px;">🎮 ${r1.gpu}</p>
+          <p style="margin:4px 0; font-size:13px;">⚡ ${r1.ram} | 💾 ${r1.storage}</p>
+          <p style="color:var(--orange); font-weight:800; font-size:18px; margin:10px 0;">${p1}</p>
+          <a class="btn btn-wa" style="width:100%;" target="_blank" href="${waLink(`مرحباً CCL، أرغب بطلب الجهاز الأول من المقارنة: ${r1.name} (#${r1.id} - ${p1})`)}">💬 اطلب الأول</a>
+        </div>
+        <div class="info-card">
+          <h3>2️⃣ ${r2.name}</h3>
+          <p style="margin:4px 0; font-size:13px;">📦 ${r2.condition} | 🏷 ${r2.category}</p>
+          <p style="margin:4px 0; font-size:13px;">🧠 ${r2.cpu}</p>
+          <p style="margin:4px 0; font-size:13px;">🎮 ${r2.gpu}</p>
+          <p style="margin:4px 0; font-size:13px;">⚡ ${r2.ram} | 💾 ${r2.storage}</p>
+          <p style="color:var(--orange); font-weight:800; font-size:18px; margin:10px 0;">${p2}</p>
+          <a class="btn btn-wa" style="width:100%;" target="_blank" href="${waLink(`مرحباً CCL، أرغب بطلب الجهاز الثاني من المقارنة: ${r2.name} (#${r2.id} - ${p2})`)}">💬 اطلب الثاني</a>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <a class="btn btn-dark" style="width:100%;" target="_blank" href="${waLink(`مرحباً CCL، محتار بين جهازين: (${r1.name}) و (${r2.name})، ممكن تنصحوني بالأنسب؟`)}">🤝 استشارة سريعة عبر واتساب</a>
+      </div>
+    `;
+    document.getElementById("compareModal").classList.add("open");
+  }
+
+  function closeCompareModal() {
+    document.getElementById("compareModal").classList.remove("open");
+  }
+
+  function laptopCardHTML(item) {
+    const syp = formatSyp(item.priceUsd);
+    const isFav = favorites.includes(item.id);
+    const isComp = compareIds.includes(item.id);
+
+    const orderMsg = `مرحباً شركة الحواسيب المحمولة (CCL)، أرغب بالاستفسار عن هذا اللابتوب:\n💻 الجهاز: ${item.name} (${item.condition})\n⚙️ المواصفات: ${item.cpu} | ${item.ram} | ${item.storage}\n💰 السعر: ${syp}\n🆔 رقم الجهاز: #${item.id}`;
+    const studentMsg = `مرحباً CCL، أنا طالب جامعي وأود الاستفادة من عرض حسم الطلاب على جهاز #${item.id} (${item.name} - ${syp}).`;
+
+    return `
+      <div class="card">
+        <div class="card-top">
+          <span class="badge">${item.category}</span>
+          <span class="badge-cond">${item.condition}</span>
+        </div>
+        <h3>${item.name}</h3>
+        <ul class="specs">
+          <li>🧠 <strong>المعالج:</strong> ${item.cpu}</li>
+          <li>🎮 <strong>كرت الشاشة:</strong> ${item.gpu}</li>
+          <li>⚡ <strong>الرام:</strong> ${item.ram} | 💾 <strong>التخزين:</strong> ${item.storage}</li>
+          ${item.notes ? `<li>📝 ${item.notes}</li>` : ""}
+        </ul>
+        <div class="price-row">
+          <span class="price">${syp}</span>
+          <span class="id-tag">#${item.id}</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-wa full" target="_blank" href="${waLink(orderMsg)}">💬 اطلب واتساب</a>
+          <a class="btn btn-dark full" target="_blank" href="${waLink(studentMsg)}">🎓 حسم طلاب الجامعات</a>
+          <button class="icon-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${item.id})">${isFav ? '💔 إزالة' : '❤️ مفضلة'}</button>
+          <button class="icon-btn ${isComp ? 'active' : ''}" onclick="toggleCompare(${item.id})">${isComp ? '✓ محدد للمقارنة' : '⚖️ قارن'}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderProducts() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const cat = document.getElementById("catFilter").value;
+    const cond = document.getElementById("condFilter").value;
+    const sort = document.getElementById("sortFilter").value;
+
+    let items = LAPTOPS.filter(l => l.status === "متوفر");
+    if (showFavOnly) items = items.filter(l => favorites.includes(l.id));
+    if (cat !== "الكل") items = items.filter(l => l.category === cat);
+    if (cond !== "الكل") items = items.filter(l => l.condition.includes(cond));
+    if (q) {
+      const tokens = q.split(/\s+/);
+      items = items.filter(l => {
+        const hay = `${l.name} ${l.cpu} ${l.gpu} ${l.ram} ${l.storage} ${l.category} ${l.condition} ${l.notes || ""}`.toLowerCase();
+        return tokens.every(t => hay.includes(t));
+      });
+    }
+
+    if (sort === "priceAsc") items.sort((a, b) => a.priceUsd - b.priceUsd);
+    else if (sort === "priceDesc") items.sort((a, b) => b.priceUsd - a.priceUsd);
+    else items.sort((a, b) => b.id - a.id);
+
+    const grid = document.getElementById("productsGrid");
+    if (!items.length) {
+      grid.innerHTML = `<div class="info-card" style="grid-column:1/-1; text-align:center;">
+        <p style="margin:0 0 10px;">😔 لا توجد أجهزة مطابقة حالياً لبحثك.</p>
+        <a class="btn btn-wa" target="_blank" href="${waLink(`مرحباً CCL، هل يتوفر لديكم لابتوب بمواصفات: ${q || cat}؟`)}">💬 اسألنا عنه على واتساب</a>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = items.map(laptopCardHTML).join("");
+  }
+
+  function runAdvisor() {
+    const cat = document.getElementById("advCat").value;
+    const [minP, maxP] = document.getElementById("advBud").value.split("-").map(Number);
+    const cond = document.getElementById("advCond").value;
+
+    let matches = LAPTOPS.filter(l =>
+      l.status === "متوفر" &&
+      l.category === cat &&
+      l.priceUsd >= minP && l.priceUsd <= maxP &&
+      (cond === "الكل" || l.condition.includes(cond))
+    ).sort((a, b) => a.priceUsd - b.priceUsd);
+
+    const box = document.getElementById("advisorResults");
+    if (!matches.length) {
+      box.innerHTML = `<div class="info-card">
+        <p style="margin:0 0 10px;">😔 لا يتوفر حالياً جهاز يطابق هذه الشروط بدقة، تواصل معنا لنوفره لك فوراً!</p>
+        <a class="btn btn-wa" target="_blank" href="${waLink(`مرحباً CCL، أبحث عن لابتوب ${cat} (${cond}) بميزانية حتى ${maxP}$`)}">💬 استشارة مجانية عبر واتساب</a>
+      </div>`;
+      return;
+    }
+    box.innerHTML = `<div class="grid">${matches.map(laptopCardHTML).join("")}</div>`;
+  }
+
+  // تهيئة الصفحة
+  document.getElementById("rateBadge").textContent = `سعر الصرف المعتمد: ${STORE_CONFIG.usdRate} ل.س / $`;
+  document.getElementById("offersText").textContent = STORE_CONFIG.offersText;
+  updateFavCount();
+  renderProducts();
+</script>
+</body>
+</html>
